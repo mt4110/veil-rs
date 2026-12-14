@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           clean: true
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - run: nix run .#check
 
   go-test:
@@ -35,7 +35,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           clean: true
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Fetch base branch (origin/main) for format-patch based tests
         run: |
           echo "INFO: fetching origin/main (shallow) to satisfy base-ref dependent tests"
@@ -54,7 +54,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install MSRV
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.92.0
       - name: Versions
@@ -87,7 +87,7 @@ jobs:
           mkdir -p .local/ci
           : > .local/ci/.keep
       - name: Install Stable
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.92.0
           components: clippy, rustfmt
@@ -218,7 +218,7 @@ jobs:
               fetch-tags: true
               clean: true
           # v27
-          - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+          - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
           - name: AI_PACK smoke (Cockpit)
             shell: bash
             run: |
