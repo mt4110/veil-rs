@@ -121,10 +121,10 @@ pub fn update(args: &UpdateArgs) -> Result<()> {
             "❌ RulePack has no 'expires_at' TTL. Refusing to install unprotected Pack.",
         )?;
 
-        if chrono::Utc::now() > exp {
+        if time::OffsetDateTime::now_utc() > exp {
             anyhow::bail!(
                 "❌ The downloaded RulePack has EXPIRED (expires_at: {}).\nUpdate aborted to prevent downgrade attacks.",
-                exp.to_rfc3339()
+                veil_core::format_rfc3339(exp)
             );
         }
         for name in &manifest.files {

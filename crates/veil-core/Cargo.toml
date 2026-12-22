@@ -18,7 +18,7 @@ rayon = "1.12"
 ignore = "0.4"
 veil-config = { path = "../veil-config" }
 sha2 = "0.11"
-chrono = { version = "0.4", features = ["serde"] }
+time = { workspace = true }
 anyhow = "1.0"
 toml = "1.2"
 rust-embed = "8.13"

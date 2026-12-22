@@ -1,7 +1,7 @@
 {
   "schemaVersion": "veil-third-party-v1",
   "profile": "veil-cli/default/normal,build/all-targets",
-  "cargo_lock_sha256": "ce77a1d6c570c5420dbe95b7c8109a9a31f8670b3171fea4e5bd778f8e1ba63d",
+  "cargo_lock_sha256": "6ae423559d29beb975958c823da03de97a8711068d74973047bcea06819f2ab1",
   "rust_versions": [
     "1.98.1",
     "1.92.0"
@@ -44,17 +44,6 @@
         "third_party/licenses/aho-corasick-1.1.5/LICENSE-MIT.txt"
       ],
       "repository": "https://github.com/BurntSushi/aho-corasick"
-    },
-    {
-      "name": "android_system_properties",
-      "version": "0.1.6",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc",
-      "license_files": [
-        "third_party/licenses/android_system_properties-0.1.6/LICENSE-APACHE.txt",
-        "third_party/licenses/android_system_properties-0.1.6/LICENSE-MIT.txt"
-      ],
-      "repository": "https://github.com/nical/android_system_properties"
     },
     {
       "name": "anstream",
@@ -132,17 +121,6 @@
         "third_party/licenses/arrayvec-0.7.8/LICENSE-MIT.txt"
       ],
       "repository": "https://github.com/bluss/arrayvec"
-    },
-    {
-      "name": "autocfg",
-      "version": "1.5.1",
-      "license": "Apache-2.0 OR MIT",
-      "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
-      "license_files": [
-        "third_party/licenses/autocfg-1.5.1/LICENSE-APACHE.txt",
-        "third_party/licenses/autocfg-1.5.1/LICENSE-MIT.txt"
-      ],
-      "repository": "https://github.com/cuviper/autocfg"
     },
     {
       "name": "bitflags",
@@ -255,16 +233,6 @@
         "third_party/licenses/cfg_aliases-0.2.2/LICENSE.txt"
       ],
       "repository": "https://github.com/katharostech/cfg_aliases"
-    },
-    {
-      "name": "chrono",
-      "version": "0.4.45",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
-      "license_files": [
-        "third_party/licenses/chrono-0.4.45/LICENSE.txt.txt"
-      ],
-      "repository": "https://github.com/chronotope/chrono"
     },
     {
       "name": "cipher",
@@ -408,17 +376,6 @@
         "third_party/licenses/convert_case-0.10.0/LICENSE.txt"
       ],
       "repository": "https://github.com/rutrum/convert-case"
-    },
-    {
-      "name": "core-foundation-sys",
-      "version": "0.8.7",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b",
-      "license_files": [
-        "third_party/licenses/core-foundation-sys-0.8.7/LICENSE-APACHE.txt",
-        "third_party/licenses/core-foundation-sys-0.8.7/LICENSE-MIT.txt"
-      ],
-      "repository": "https://github.com/servo/core-foundation-rs"
     },
     {
       "name": "cpubits",
@@ -980,28 +937,6 @@
       "repository": "https://github.com/RustCrypto/hybrid-array"
     },
     {
-      "name": "iana-time-zone",
-      "version": "0.1.65",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470",
-      "license_files": [
-        "third_party/licenses/iana-time-zone-0.1.65/LICENSE-APACHE.txt",
-        "third_party/licenses/iana-time-zone-0.1.65/LICENSE-MIT.txt"
-      ],
-      "repository": "https://github.com/strawlab/iana-time-zone"
-    },
-    {
-      "name": "iana-time-zone-haiku",
-      "version": "0.1.2",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f",
-      "license_files": [
-        "third_party/licenses/iana-time-zone-haiku-0.1.2/LICENSE-APACHE.txt",
-        "third_party/licenses/iana-time-zone-haiku-0.1.2/LICENSE-MIT.txt"
-      ],
-      "repository": "https://github.com/strawlab/iana-time-zone"
-    },
-    {
       "name": "ignore",
       "version": "0.4.34",
       "license": "Unlicense OR MIT",
@@ -1323,17 +1258,6 @@
         "third_party/licenses/num-conv-0.2.2/LICENSE-MIT.txt"
       ],
       "repository": "https://github.com/jhpratt/num-conv"
-    },
-    {
-      "name": "num-traits",
-      "version": "0.2.19",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
-      "license_files": [
-        "third_party/licenses/num-traits-0.2.19/LICENSE-APACHE.txt",
-        "third_party/licenses/num-traits-0.2.19/LICENSE-MIT.txt"
-      ],
-      "repository": "https://github.com/rust-num/num-traits"
     },
     {
       "name": "objc2",
@@ -2353,39 +2277,6 @@
       "repository": "https://github.com/retep998/winapi-rs"
     },
     {
-      "name": "windows-core",
-      "version": "0.62.2",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
-      "license_files": [
-        "third_party/licenses/windows-core-0.62.2/license-apache-2.0.txt",
-        "third_party/licenses/windows-core-0.62.2/license-mit.txt"
-      ],
-      "repository": "https://github.com/microsoft/windows-rs"
-    },
-    {
-      "name": "windows-implement",
-      "version": "0.60.2",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
-      "license_files": [
-        "third_party/licenses/windows-implement-0.60.2/license-apache-2.0.txt",
-        "third_party/licenses/windows-implement-0.60.2/license-mit.txt"
-      ],
-      "repository": "https://github.com/microsoft/windows-rs"
-    },
-    {
-      "name": "windows-interface",
-      "version": "0.59.3",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
-      "license_files": [
-        "third_party/licenses/windows-interface-0.59.3/license-apache-2.0.txt",
-        "third_party/licenses/windows-interface-0.59.3/license-mit.txt"
-      ],
-      "repository": "https://github.com/microsoft/windows-rs"
-    },
-    {
       "name": "windows-link",
       "version": "0.2.1",
       "license": "MIT OR Apache-2.0",
@@ -2393,28 +2284,6 @@
       "license_files": [
         "third_party/licenses/windows-link-0.2.1/license-apache-2.0.txt",
         "third_party/licenses/windows-link-0.2.1/license-mit.txt"
-      ],
-      "repository": "https://github.com/microsoft/windows-rs"
-    },
-    {
-      "name": "windows-result",
-      "version": "0.4.1",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
-      "license_files": [
-        "third_party/licenses/windows-result-0.4.1/license-apache-2.0.txt",
-        "third_party/licenses/windows-result-0.4.1/license-mit.txt"
-      ],
-      "repository": "https://github.com/microsoft/windows-rs"
-    },
-    {
-      "name": "windows-strings",
-      "version": "0.5.1",
-      "license": "MIT OR Apache-2.0",
-      "checksum": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
-      "license_files": [
-        "third_party/licenses/windows-strings-0.5.1/license-apache-2.0.txt",
-        "third_party/licenses/windows-strings-0.5.1/license-mit.txt"
       ],
       "repository": "https://github.com/microsoft/windows-rs"
     },
@@ -2557,16 +2426,6 @@
       "origin": "https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.5.crate#LICENSE-MIT"
     },
     {
-      "path": "third_party/licenses/android_system_properties-0.1.6/LICENSE-APACHE.txt",
-      "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
-      "origin": "https://static.crates.io/crates/android_system_properties/android_system_properties-0.1.6.crate#LICENSE-APACHE"
-    },
-    {
-      "path": "third_party/licenses/android_system_properties-0.1.6/LICENSE-MIT.txt",
-      "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e",
-      "origin": "https://static.crates.io/crates/android_system_properties/android_system_properties-0.1.6.crate#LICENSE-MIT"
-    },
-    {
       "path": "third_party/licenses/anstream-1.0.0/LICENSE-APACHE.txt",
       "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
       "origin": "https://static.crates.io/crates/anstream/anstream-1.0.0.crate#LICENSE-APACHE"
@@ -2635,16 +2494,6 @@
       "path": "third_party/licenses/arrayvec-0.7.8/LICENSE-MIT.txt",
       "sha256": "4da95ec4ecb65b738d470b7d762894ad9c97da93e6cbfb18b570fc2c96f4b871",
       "origin": "https://static.crates.io/crates/arrayvec/arrayvec-0.7.8.crate#LICENSE-MIT"
-    },
-    {
-      "path": "third_party/licenses/autocfg-1.5.1/LICENSE-APACHE.txt",
-      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
-      "origin": "https://static.crates.io/crates/autocfg/autocfg-1.5.1.crate#LICENSE-APACHE"
-    },
-    {
-      "path": "third_party/licenses/autocfg-1.5.1/LICENSE-MIT.txt",
-      "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac",
-      "origin": "https://static.crates.io/crates/autocfg/autocfg-1.5.1.crate#LICENSE-MIT"
     },
     {
       "path": "third_party/licenses/bitflags-2.13.2/LICENSE-APACHE.txt",
@@ -2755,11 +2604,6 @@
       "path": "third_party/licenses/cfg_aliases-0.2.2/LICENSE.txt",
       "sha256": "31b94860253d8ec7b4529f51901044d3b459d6292d996504a36b1bae3a36a812",
       "origin": "https://static.crates.io/crates/cfg_aliases/cfg_aliases-0.2.2.crate#LICENSE"
-    },
-    {
-      "path": "third_party/licenses/chrono-0.4.45/LICENSE.txt.txt",
-      "sha256": "946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831",
-      "origin": "https://static.crates.io/crates/chrono/chrono-0.4.45.crate#LICENSE.txt"
     },
     {
       "path": "third_party/licenses/cipher-0.5.2/LICENSE-APACHE.txt",
@@ -2890,16 +2734,6 @@
       "path": "third_party/licenses/convert_case-0.10.0/LICENSE.txt",
       "sha256": "aed7b1758e35afa0cd0fde059d61950747ca11cd0e5e169cb21c11608daed772",
       "origin": "https://static.crates.io/crates/convert_case/convert_case-0.10.0.crate#LICENSE"
-    },
-    {
-      "path": "third_party/licenses/core-foundation-sys-0.8.7/LICENSE-APACHE.txt",
-      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
-      "origin": "https://static.crates.io/crates/core-foundation-sys/core-foundation-sys-0.8.7.crate#LICENSE-APACHE"
-    },
-    {
-      "path": "third_party/licenses/core-foundation-sys-0.8.7/LICENSE-MIT.txt",
-      "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3",
-      "origin": "https://static.crates.io/crates/core-foundation-sys/core-foundation-sys-0.8.7.crate#LICENSE-MIT"
     },
     {
       "path": "third_party/licenses/cpubits-0.1.1/LICENSE-APACHE.txt",
@@ -3402,26 +3236,6 @@
       "origin": "https://static.crates.io/crates/hybrid-array/hybrid-array-0.4.15.crate#LICENSE-MIT"
     },
     {
-      "path": "third_party/licenses/iana-time-zone-0.1.65/LICENSE-APACHE.txt",
-      "sha256": "696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9",
-      "origin": "https://static.crates.io/crates/iana-time-zone/iana-time-zone-0.1.65.crate#LICENSE-APACHE"
-    },
-    {
-      "path": "third_party/licenses/iana-time-zone-0.1.65/LICENSE-MIT.txt",
-      "sha256": "da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9",
-      "origin": "https://static.crates.io/crates/iana-time-zone/iana-time-zone-0.1.65.crate#LICENSE-MIT"
-    },
-    {
-      "path": "third_party/licenses/iana-time-zone-haiku-0.1.2/LICENSE-APACHE.txt",
-      "sha256": "696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9",
-      "origin": "https://static.crates.io/crates/iana-time-zone-haiku/iana-time-zone-haiku-0.1.2.crate#LICENSE-APACHE"
-    },
-    {
-      "path": "third_party/licenses/iana-time-zone-haiku-0.1.2/LICENSE-MIT.txt",
-      "sha256": "da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9",
-      "origin": "https://static.crates.io/crates/iana-time-zone-haiku/iana-time-zone-haiku-0.1.2.crate#LICENSE-MIT"
-    },
-    {
       "path": "third_party/licenses/ignore-0.4.34/COPYING.txt",
       "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
       "origin": "https://static.crates.io/crates/ignore/ignore-0.4.34.crate#COPYING"
@@ -3730,16 +3544,6 @@
       "path": "third_party/licenses/num-conv-0.2.2/LICENSE-MIT.txt",
       "sha256": "e2e245f2b566d0bfafb0f6a04c16b82d710c4e6e7d799e39bb4ef6e541b85b98",
       "origin": "https://static.crates.io/crates/num-conv/num-conv-0.2.2.crate#LICENSE-MIT"
-    },
-    {
-      "path": "third_party/licenses/num-traits-0.2.19/LICENSE-APACHE.txt",
-      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
-      "origin": "https://static.crates.io/crates/num-traits/num-traits-0.2.19.crate#LICENSE-APACHE"
-    },
-    {
-      "path": "third_party/licenses/num-traits-0.2.19/LICENSE-MIT.txt",
-      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
-      "origin": "https://static.crates.io/crates/num-traits/num-traits-0.2.19.crate#LICENSE-MIT"
     },
     {
       "path": "third_party/licenses/objc2-0.6.5/LICENSE.md.txt",
@@ -4642,36 +4446,6 @@
       "origin": "https://static.crates.io/crates/winapi/winapi-0.3.9.crate#LICENSE-APACHE"
     },
     {
-      "path": "third_party/licenses/windows-core-0.62.2/license-apache-2.0.txt",
-      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
-      "origin": "https://static.crates.io/crates/windows-core/windows-core-0.62.2.crate#license-apache-2.0"
-    },
-    {
-      "path": "third_party/licenses/windows-core-0.62.2/license-mit.txt",
-      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "origin": "https://static.crates.io/crates/windows-core/windows-core-0.62.2.crate#license-mit"
-    },
-    {
-      "path": "third_party/licenses/windows-implement-0.60.2/license-apache-2.0.txt",
-      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
-      "origin": "https://static.crates.io/crates/windows-implement/windows-implement-0.60.2.crate#license-apache-2.0"
-    },
-    {
-      "path": "third_party/licenses/windows-implement-0.60.2/license-mit.txt",
-      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "origin": "https://static.crates.io/crates/windows-implement/windows-implement-0.60.2.crate#license-mit"
-    },
-    {
-      "path": "third_party/licenses/windows-interface-0.59.3/license-apache-2.0.txt",
-      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
-      "origin": "https://static.crates.io/crates/windows-interface/windows-interface-0.59.3.crate#license-apache-2.0"
-    },
-    {
-      "path": "third_party/licenses/windows-interface-0.59.3/license-mit.txt",
-      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "origin": "https://static.crates.io/crates/windows-interface/windows-interface-0.59.3.crate#license-mit"
-    },
-    {
       "path": "third_party/licenses/windows-link-0.2.1/license-apache-2.0.txt",
       "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
       "origin": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate#license-apache-2.0"
@@ -4680,26 +4454,6 @@
       "path": "third_party/licenses/windows-link-0.2.1/license-mit.txt",
       "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
       "origin": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate#license-mit"
-    },
-    {
-      "path": "third_party/licenses/windows-result-0.4.1/license-apache-2.0.txt",
-      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
-      "origin": "https://static.crates.io/crates/windows-result/windows-result-0.4.1.crate#license-apache-2.0"
-    },
-    {
-      "path": "third_party/licenses/windows-result-0.4.1/license-mit.txt",
-      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "origin": "https://static.crates.io/crates/windows-result/windows-result-0.4.1.crate#license-mit"
-    },
-    {
-      "path": "third_party/licenses/windows-strings-0.5.1/license-apache-2.0.txt",
-      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
-      "origin": "https://static.crates.io/crates/windows-strings/windows-strings-0.5.1.crate#license-apache-2.0"
-    },
-    {
-      "path": "third_party/licenses/windows-strings-0.5.1/license-mit.txt",
-      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-      "origin": "https://static.crates.io/crates/windows-strings/windows-strings-0.5.1.crate#license-mit"
     },
     {
       "path": "third_party/licenses/windows-sys-0.61.2/license-apache-2.0.txt",

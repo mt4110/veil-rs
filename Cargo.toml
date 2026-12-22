@@ -19,6 +19,7 @@ edition = "2021"
 
 [workspace.dependencies]
 fs2 = "0.4.3"
+time = { version = "0.3.55", features = ["serde", "formatting", "parsing"] }
 veil-core = { path = "crates/veil-core", version = "0.22.2" }
 veil-guardian = { path = "crates/veil-guardian", version = "0.17.0" }
 veil-config = { path = "crates/veil-config", version = "0.22.2" }

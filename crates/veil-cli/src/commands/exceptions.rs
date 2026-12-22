@@ -3,10 +3,10 @@ use crate::cli::{
     ExceptionsSubcommand,
 };
 use anyhow::Result;
-use chrono::Utc;
 #[cfg(feature = "table")]
 use prettytable::{format, Cell, Row, Table};
 use std::path::{Path, PathBuf};
+use time::{Duration, OffsetDateTime};
 use veil_core::registry::{Registry, RegistryError};
 
 /// Registry path resolution result
@@ -213,7 +213,7 @@ fn run_list(registry_path: &Path, strict: bool, source: &RegistrySource) -> Resu
             Cell::new("Reason").style_spec("b"),
         ]));
 
-        let now = Utc::now();
+        let now = OffsetDateTime::now_utc();
 
         for entry in &registry.exceptions {
             let status = registry.check(&entry.id, now);
@@ -225,7 +225,7 @@ fn run_list(registry_path: &Path, strict: bool, source: &RegistrySource) -> Resu
 
             let expiry_str = entry
                 .expires_at
-                .map(|dt| dt.to_rfc3339())
+                .map(veil_core::format_rfc3339)
                 .unwrap_or_else(|| "Never".to_string());
 
             table.add_row(Row::new(vec![
@@ -241,7 +241,7 @@ fn run_list(registry_path: &Path, strict: bool, source: &RegistrySource) -> Resu
     #[cfg(not(feature = "table"))]
     {
         println!("ID\tStatus\tExpiry\tReason");
-        let now = Utc::now();
+        let now = OffsetDateTime::now_utc();
         for entry in &registry.exceptions {
             let status = match registry.check(&entry.id, now) {
                 veil_core::registry::ExceptionStatus::Active => "Active",
@@ -250,7 +250,7 @@ fn run_list(registry_path: &Path, strict: bool, source: &RegistrySource) -> Resu
             };
             let expiry = entry
                 .expires_at
-                .map(|dt| dt.to_rfc3339())
+                .map(veil_core::format_rfc3339)
                 .unwrap_or_else(|| "Never".into());
             println!("{}\t{}\t{}\t{}", entry.id, status, expiry, entry.reason);
         }
@@ -289,7 +289,7 @@ fn run_add(
         if let Some(existing) = registry.exceptions.iter().find(|e| e.id == id) {
             (existing.created_at, existing.created_by.clone())
         } else {
-            (Some(Utc::now()), std::env::var("USER").ok())
+            (Some(OffsetDateTime::now_utc()), std::env::var("USER").ok())
         };
 
     let entry = ExceptionEntry {
@@ -307,7 +307,7 @@ fn run_add(
         println!("ID: {}", entry.id);
         println!("Reason: {}", entry.reason);
         if let Some(exp) = entry.expires_at {
-            println!("Expires: {}", exp.to_rfc3339());
+            println!("Expires: {}", veil_core::format_rfc3339(exp));
         } else {
             println!("Expires: Never");
         }
@@ -326,7 +326,7 @@ fn run_add(
     Ok(false)
 }
 
-fn parse_expiry(s: &str) -> Result<chrono::DateTime<Utc>> {
+fn parse_expiry(s: &str) -> Result<OffsetDateTime> {
     let s = s.trim();
     let split_idx = s
         .find(|c: char| !c.is_ascii_digit() && c != '-')
@@ -335,11 +335,11 @@ fn parse_expiry(s: &str) -> Result<chrono::DateTime<Utc>> {
     let num: i64 = num_str.parse()?;
 
     let duration = match unit {
-        "d" => chrono::Duration::days(num),
-        "w" => chrono::Duration::weeks(num),
-        "y" => chrono::Duration::days(num * 365),
-        "h" => chrono::Duration::hours(num),
-        "m" => chrono::Duration::minutes(num),
+        "d" => Duration::days(num),
+        "w" => Duration::weeks(num),
+        "y" => Duration::days(num * 365),
+        "h" => Duration::hours(num),
+        "m" => Duration::minutes(num),
         _ => {
             return Err(anyhow::anyhow!(
                 "Unknown unit '{}' (use d, w, y, h, m)",
@@ -348,7 +348,7 @@ fn parse_expiry(s: &str) -> Result<chrono::DateTime<Utc>> {
         }
     };
 
-    Ok(Utc::now() + duration)
+    Ok(OffsetDateTime::now_utc() + duration)
 }
 
 fn run_remove(
@@ -401,7 +401,7 @@ fn run_cleanup(
         RegistryLoadResult::Error(e) => return Err(e),
     };
 
-    let now = Utc::now();
+    let now = OffsetDateTime::now_utc();
     let expired_count = registry
         .exceptions
         .iter()

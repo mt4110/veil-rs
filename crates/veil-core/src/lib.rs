@@ -26,4 +26,10 @@ pub use scanner::{
 pub use scoring::{calculate_score, grade_from_score, severity_min_score, ScoreParams};
 pub use verify::{verify_evidence_pack, VerifyError, VerifyOptions, VerifyResult, VerifyStatus};
 
+/// Format a UTC/offset timestamp as RFC 3339, falling back to `Display` only on unreachable out-of-range values.
+pub fn format_rfc3339(dt: time::OffsetDateTime) -> String {
+    dt.format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_else(|_| dt.to_string())
+}
+
 // Placeholder for future remote rule fetching

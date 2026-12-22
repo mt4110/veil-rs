@@ -49,8 +49,6 @@ Official Rust distribution standard-library notices and licenses are included fo
 
 | aho-corasick 1.1.5 | Unlicense OR MIT | [COPYING.txt](third_party/licenses/aho-corasick-1.1.5/COPYING.txt), [LICENSE-MIT.txt](third_party/licenses/aho-corasick-1.1.5/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/aho-corasick/1.1.5) |
 
-| android_system_properties 0.1.6 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/android_system_properties-0.1.6/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/android_system_properties-0.1.6/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/android_system_properties/0.1.6) |
-
 | anstream 1.0.0 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/anstream-1.0.0/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/anstream-1.0.0/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/anstream/1.0.0) |
 
 | anstyle 1.0.14 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/anstyle-1.0.14/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/anstyle-1.0.14/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/anstyle/1.0.14) |
@@ -64,8 +62,6 @@ Official Rust distribution standard-library notices and licenses are included fo
 | anyhow 1.0.104 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/anyhow-1.0.104/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/anyhow-1.0.104/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/anyhow/1.0.104) |
 
 | arrayvec 0.7.8 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/arrayvec-0.7.8/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/arrayvec-0.7.8/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/arrayvec/0.7.8) |
-
-| autocfg 1.5.1 | Apache-2.0 OR MIT | [LICENSE-APACHE.txt](third_party/licenses/autocfg-1.5.1/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/autocfg-1.5.1/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/autocfg/1.5.1) |
 
 | bitflags 2.13.2 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/bitflags-2.13.2/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/bitflags-2.13.2/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/bitflags/2.13.2) |
 
@@ -86,8 +82,6 @@ Official Rust distribution standard-library notices and licenses are included fo
 | cfg-if 1.0.5 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/cfg-if-1.0.5/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/cfg-if-1.0.5/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/cfg-if/1.0.5) |
 
 | cfg_aliases 0.2.2 | MIT | [LICENSE.txt](third_party/licenses/cfg_aliases-0.2.2/LICENSE.txt) | [published crate](https://crates.io/crates/cfg_aliases/0.2.2) |
-
-| chrono 0.4.45 | MIT OR Apache-2.0 | [LICENSE.txt.txt](third_party/licenses/chrono-0.4.45/LICENSE.txt.txt) | [published crate](https://crates.io/crates/chrono/0.4.45) |
 
 | cipher 0.5.2 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/cipher-0.5.2/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/cipher-0.5.2/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/cipher/0.5.2) |
 
@@ -114,8 +108,6 @@ Official Rust distribution standard-library notices and licenses are included fo
 | constant_time_eq 0.6.1 | CC0-1.0 OR MIT-0 OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/constant_time_eq-0.6.1/LICENSE-APACHE.txt), [LICENSE-CC0.txt](third_party/licenses/constant_time_eq-0.6.1/LICENSE-CC0.txt), [LICENSE-MIT0.txt](third_party/licenses/constant_time_eq-0.6.1/LICENSE-MIT0.txt) | [published crate](https://crates.io/crates/constant_time_eq/0.6.1) |
 
 | convert_case 0.10.0 | MIT | [LICENSE.txt](third_party/licenses/convert_case-0.10.0/LICENSE.txt) | [published crate](https://crates.io/crates/convert_case/0.10.0) |
-
-| core-foundation-sys 0.8.7 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/core-foundation-sys-0.8.7/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/core-foundation-sys-0.8.7/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/core-foundation-sys/0.8.7) |
 
 | cpubits 0.1.1 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/cpubits-0.1.1/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/cpubits-0.1.1/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/cpubits/0.1.1) |
 
@@ -219,10 +211,6 @@ Official Rust distribution standard-library notices and licenses are included fo
 
 | hybrid-array 0.4.15 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/hybrid-array-0.4.15/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/hybrid-array-0.4.15/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/hybrid-array/0.4.15) |
 
-| iana-time-zone 0.1.65 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/iana-time-zone-0.1.65/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/iana-time-zone-0.1.65/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/iana-time-zone/0.1.65) |
-
-| iana-time-zone-haiku 0.1.2 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/iana-time-zone-haiku-0.1.2/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/iana-time-zone-haiku-0.1.2/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/iana-time-zone-haiku/0.1.2) |
-
 | ignore 0.4.34 | Unlicense OR MIT | [COPYING.txt](third_party/licenses/ignore-0.4.34/COPYING.txt), [LICENSE-MIT.txt](third_party/licenses/ignore-0.4.34/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/ignore/0.4.34) |
 
 | indexmap 2.14.2 | Apache-2.0 OR MIT | [LICENSE-APACHE.txt](third_party/licenses/indexmap-2.14.2/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/indexmap-2.14.2/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/indexmap/2.14.2) |
@@ -280,8 +268,6 @@ Official Rust distribution standard-library notices and licenses are included fo
 | nu-ansi-term 0.50.3 | MIT | [LICENSE.txt](third_party/licenses/nu-ansi-term-0.50.3/LICENSE.txt) | [published crate](https://crates.io/crates/nu-ansi-term/0.50.3) |
 
 | num-conv 0.2.2 | MIT OR Apache-2.0 | [LICENSE-Apache.txt](third_party/licenses/num-conv-0.2.2/LICENSE-Apache.txt), [LICENSE-MIT.txt](third_party/licenses/num-conv-0.2.2/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/num-conv/0.2.2) |
-
-| num-traits 0.2.19 | MIT OR Apache-2.0 | [LICENSE-APACHE.txt](third_party/licenses/num-traits-0.2.19/LICENSE-APACHE.txt), [LICENSE-MIT.txt](third_party/licenses/num-traits-0.2.19/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/num-traits/0.2.19) |
 
 | objc2 0.6.5 | MIT | [LICENSE.md.txt](third_party/licenses/objc2-0.6.5/LICENSE.md.txt), [AUTHORS.txt](third_party/licenses/objc2-0.6.5/AUTHORS.txt), [LICENSE-MIT.txt](third_party/licenses/objc2-0.6.5/LICENSE-MIT.txt) | [published crate](https://crates.io/crates/objc2/0.6.5) |
 
@@ -469,17 +455,7 @@ Official Rust distribution standard-library notices and licenses are included fo
 
 | winapi-x86_64-pc-windows-gnu 0.4.0 | MIT/Apache-2.0 | [SOURCE-ATTRIBUTION.txt](third_party/licenses/winapi-x86_64-pc-windows-gnu-0.4.0/SOURCE-ATTRIBUTION.txt), [LICENSE-APACHE.txt](third_party/licenses/winapi-x86_64-pc-windows-gnu-0.4.0/LICENSE-APACHE.txt) | [published crate](https://crates.io/crates/winapi-x86_64-pc-windows-gnu/0.4.0) |
 
-| windows-core 0.62.2 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-core-0.62.2/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-core-0.62.2/license-mit.txt) | [published crate](https://crates.io/crates/windows-core/0.62.2) |
-
-| windows-implement 0.60.2 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-implement-0.60.2/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-implement-0.60.2/license-mit.txt) | [published crate](https://crates.io/crates/windows-implement/0.60.2) |
-
-| windows-interface 0.59.3 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-interface-0.59.3/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-interface-0.59.3/license-mit.txt) | [published crate](https://crates.io/crates/windows-interface/0.59.3) |
-
 | windows-link 0.2.1 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-link-0.2.1/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-link-0.2.1/license-mit.txt) | [published crate](https://crates.io/crates/windows-link/0.2.1) |
-
-| windows-result 0.4.1 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-result-0.4.1/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-result-0.4.1/license-mit.txt) | [published crate](https://crates.io/crates/windows-result/0.4.1) |
-
-| windows-strings 0.5.1 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-strings-0.5.1/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-strings-0.5.1/license-mit.txt) | [published crate](https://crates.io/crates/windows-strings/0.5.1) |
 
 | windows-sys 0.61.2 | MIT OR Apache-2.0 | [license-apache-2.0.txt](third_party/licenses/windows-sys-0.61.2/license-apache-2.0.txt), [license-mit.txt](third_party/licenses/windows-sys-0.61.2/license-mit.txt) | [published crate](https://crates.io/crates/windows-sys/0.61.2) |
 

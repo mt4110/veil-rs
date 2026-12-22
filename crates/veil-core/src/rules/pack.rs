@@ -25,8 +25,8 @@ pub struct PackMetadata {
     pub schema_version: u32,
     #[serde(default)]
     pub description: Option<String>,
-    #[serde(default)]
-    pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
+    #[serde(default, with = "time::serde::rfc3339::option")]
+    pub expires_at: Option<time::OffsetDateTime>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -79,11 +79,11 @@ pub fn load_rule_pack(dir: &Path) -> Result<Vec<Rule>> {
         let manifest = parse_manifest(&content)
             .with_context(|| format!("Failed to parse manifest at {:?}", manifest_path))?;
         if let Some(expiry) = manifest.pack.expires_at {
-            if chrono::Utc::now() > expiry {
+            if time::OffsetDateTime::now_utc() > expiry {
                 anyhow::bail!(
                     "RulePack '{}' has expired (expires_at: {})",
                     manifest.pack.id,
-                    expiry
+                    crate::format_rfc3339(expiry)
                 );
             }
         }
@@ -426,7 +426,9 @@ mod tests {
                 .map(|days| {
                     format!(
                         "expires_at = '{}'\n",
-                        (chrono::Utc::now() + chrono::Duration::days(days)).to_rfc3339()
+                        crate::format_rfc3339(
+                            time::OffsetDateTime::now_utc() + time::Duration::days(days)
+                        )
                     )
                 })
                 .unwrap_or_default();

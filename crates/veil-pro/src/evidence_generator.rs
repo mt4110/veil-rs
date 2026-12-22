@@ -6,7 +6,6 @@ use crate::api::dto::{
     SafeFindingApiV1, TelemetryMode,
 };
 use crate::evidence::CachedRun;
-use chrono::Utc;
 use sha2::{Digest, Sha256};
 use uuid::Uuid;
 
@@ -24,7 +23,7 @@ pub fn generate_evidence_pack(
     baseline_content: Option<String>,
 ) -> (RunMetaV1, CachedRun) {
     let run_id = Uuid::new_v4().to_string();
-    let generated_at = Utc::now().to_rfc3339();
+    let generated_at = veil_core::format_rfc3339(time::OffsetDateTime::now_utc());
 
     let html_content = generate_html_report(findings, scanned_files, skipped_files);
     let html_sha = sha256_str(&html_content);
