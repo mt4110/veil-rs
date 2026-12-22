@@ -7,10 +7,11 @@ use tempfile::tempdir;
 
 fn signed_pack_entries(root: &Path, expired: bool, prefix: &str, entries: &[(&str, &str)]) {
     let key = SigningKey::from_bytes(&[7; 32]); // Synthetic test key, never a trust anchor.
-    let expiry = chrono::Utc::now() + chrono::Duration::days(if expired { -1 } else { 1 });
+    let expiry =
+        time::OffsetDateTime::now_utc() + time::Duration::days(if expired { -1 } else { 1 });
     let manifest = format!(
         "{prefix}[pack]\nid = 'test'\nversion = 1\nschema_version = 1\nexpires_at = '{}'\n",
-        expiry.to_rfc3339()
+        veil_core::format_rfc3339(expiry)
     );
     let mut archive = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     archive
@@ -237,7 +238,8 @@ fn escaping_manifest_paths_are_rejected_before_installation() {
 fn configured_expired_rules_fail_closed_without_mutating_the_pack() {
     let dir = tempdir().unwrap();
     fs::create_dir_all(dir.path().join(".veil/rules")).unwrap();
-    let expiry = chrono::Utc::now() - chrono::Duration::days(1);
+    let expiry =
+        veil_core::format_rfc3339(time::OffsetDateTime::now_utc() - time::Duration::days(1));
     let manifest =
         format!("[pack]\nid='expired-local'\nversion=1\nschema_version=1\nexpires_at='{expiry}'\n");
     fs::write(dir.path().join(".veil/rules/00_manifest.toml"), &manifest).unwrap();

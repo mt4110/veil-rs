@@ -1,11 +1,11 @@
 use crate::model::{Finding, Severity};
 use anyhow::Result;
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::fs::File;
 use std::io::{BufReader, BufWriter};
 use std::path::{Path, PathBuf};
+use time::OffsetDateTime;
 
 pub const BASELINE_SCHEMA_V1: &str = "veil.baseline.v1";
 pub const DEFAULT_BASELINE_FILE: &str = "veil.baseline.json";
@@ -23,7 +23,8 @@ pub struct BaselineEntry {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct BaselineSnapshot {
     pub schema: String,
-    pub generated_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub generated_at: OffsetDateTime,
     pub tool: String,
     pub entries: Vec<BaselineEntry>,
 }
@@ -57,7 +58,7 @@ pub fn from_findings(findings: &[Finding], tool_version: &str) -> BaselineSnapsh
 
     BaselineSnapshot {
         schema: BASELINE_SCHEMA_V1.to_string(),
-        generated_at: Utc::now(),
+        generated_at: OffsetDateTime::now_utc(),
         tool: format!("veil-rs {}", tool_version),
         entries,
     }

@@ -2,9 +2,9 @@ use std::fs::OpenOptions;
 use std::io::{ErrorKind, Write};
 use std::path::{Path, PathBuf};
 
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
+use time::OffsetDateTime;
 
 use crate::FindingId;
 
@@ -37,14 +37,22 @@ pub struct ExceptionEntry {
     pub id: FindingId,
     pub reason: String,
 
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "time::serde::rfc3339::option"
+    )]
+    pub created_at: Option<OffsetDateTime>,
 
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub created_by: Option<String>,
 
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub expires_at: Option<DateTime<Utc>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "time::serde::rfc3339::option"
+    )]
+    pub expires_at: Option<OffsetDateTime>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -74,7 +82,7 @@ impl Default for Registry {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ExceptionStatus {
     Active,
-    Expired(DateTime<Utc>),
+    Expired(OffsetDateTime),
     NotExcepted,
 }
 
@@ -196,7 +204,7 @@ impl Registry {
         // lock は drop で解除
     }
 
-    pub fn check(&self, id: &FindingId, now: DateTime<Utc>) -> ExceptionStatus {
+    pub fn check(&self, id: &FindingId, now: OffsetDateTime) -> ExceptionStatus {
         if let Some(entry) = self.exceptions.iter().find(|e| &e.id == id) {
             if let Some(expires_at) = entry.expires_at {
                 if expires_at < now {
@@ -234,7 +242,7 @@ mod tests {
         let entry = ExceptionEntry {
             id: make_id("a"),
             reason: "reason".to_string(),
-            created_at: Some(Utc::now()),
+            created_at: Some(OffsetDateTime::now_utc()),
             created_by: Some("user".to_string()),
             expires_at: None,
         };
@@ -354,8 +362,8 @@ reason = "test"
         let id_future = make_id("future");
         let id_missing = make_id("missing");
 
-        let now = Utc::now();
-        let one_hour = chrono::Duration::hours(1);
+        let now = OffsetDateTime::now_utc();
+        let one_hour = time::Duration::hours(1);
 
         registry.exceptions.push(ExceptionEntry {
             id: id_active,

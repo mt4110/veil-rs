@@ -19,8 +19,7 @@ impl HtmlFormatter {
     }
 
     pub fn generate_report(&self, findings: &[DisplayFinding], summary: &Summary) -> String {
-        let now_utc = chrono::Utc::now();
-        let generated_at = now_utc.to_rfc3339();
+        let generated_at = veil_core::format_rfc3339(time::OffsetDateTime::now_utc());
 
         // Metadata
         let command = std::env::args().collect::<Vec<_>>().join(" ");

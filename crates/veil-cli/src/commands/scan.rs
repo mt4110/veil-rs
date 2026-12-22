@@ -6,12 +6,12 @@ use crate::formatters::{
 };
 use crate::output::formatter::print_finding;
 use anyhow::{Context, Result};
-use chrono::{DateTime, Local, TimeZone};
 use git2::{Delta, DiffOptions, Repository};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
+use time::{format_description::well_known::Rfc3339, OffsetDateTime};
 use veil_core::try_get_all_rules;
 
 pub struct ScanResultForCli {
@@ -203,11 +203,10 @@ pub fn collect_findings(
         }
     } else if let Some(since_str) = since {
         // 2. Scan history since time
-        let since_dt = DateTime::parse_from_rfc3339(since_str)
-            .map(|dt| dt.with_timezone(&Local))
+        let since_dt = OffsetDateTime::parse(since_str, &Rfc3339)
             .or_else(|_| {
                 let s = format!("{}T00:00:00Z", since_str);
-                DateTime::parse_from_rfc3339(&s).map(|dt| dt.with_timezone(&Local))
+                OffsetDateTime::parse(&s, &Rfc3339)
             })
             .context("Failed to parse time. Use RFC3339 or YYYY-MM-DD")?;
 
@@ -219,7 +218,8 @@ pub fn collect_findings(
         'history: for oid in revwalk {
             let oid = oid?;
             let commit = repo.find_commit(oid)?;
-            let commit_time = TimeZone::timestamp_opt(&Local, commit.time().seconds(), 0).unwrap();
+            let commit_time = OffsetDateTime::from_unix_timestamp(commit.time().seconds())
+                .context("Invalid Git commit timestamp")?;
 
             if commit_time < since_dt {
                 break;

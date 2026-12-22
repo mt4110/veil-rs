@@ -4,10 +4,10 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use chrono::{Duration, Utc};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path as FsPath, PathBuf};
 use std::sync::Arc;
+use time::{Duration, OffsetDateTime};
 use tower_sessions::Session;
 use veil_core::finding_id::SpanData;
 
@@ -728,7 +728,9 @@ pub async fn scan_project(
         limit_reasons: aggregate.limit_reasons,
         builtin_skips: aggregate.builtin_skips,
         findings: response_findings,
-        expires_at_utc: (Utc::now() + Duration::minutes(30)).to_rfc3339(),
+        expires_at_utc: veil_core::format_rfc3339(
+            OffsetDateTime::now_utc() + Duration::minutes(30),
+        ),
     }))
 }
 
