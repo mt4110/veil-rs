@@ -13,7 +13,7 @@ if configured_hooks="$(git config --get core.hooksPath)"; then
   fi
   if [ "$current_canonical" != "$hooks_dir" ]; then
     printf 'Refusing to replace existing core.hooksPath: %s\n' "$configured_hooks" >&2
-    printf 'Keep the existing hooks and integrate scripts/check_pr_sot.py --staged into their pre-commit flow.\n' >&2
+    printf 'Keep the existing hooks and integrate `cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-pr-sot --staged` into their pre-commit flow.\n' >&2
     exit 1
   fi
 else

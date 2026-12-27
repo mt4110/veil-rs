@@ -5,26 +5,26 @@
 
 ## コミット前のSOT検査
 
-クローン後、コミットする前にPython 3を用意してフックを有効化します。Node.jsやHuskyは不要です。
+クローン後、コミットする前にRustツールチェーンを用意してフックを有効化します。Node.js、Python、Huskyは不要です。
 
 ```bash
 bash scripts/install_git_hooks.sh
 ```
 
-既存のMarkdown検査を保持し、SOT Guardと共通の `scripts/check_pr_sot.py` を追加します。
+既存のMarkdown検査を保持し、SOT Guardと共通の `tools/veil-xtask` (`check-pr-sot`) を追加します。
 READMEを含む `docs/`・`.github/` 以外の変更では、PR差分に `docs/pr/PR-TBD-*.md` または `PR-<number>-*.md` の追加・更新が必要です。[SOTテンプレート](https://github.com/mt4110/veil-rs/blob/main/docs/pr/sot_template.md)を使い、文書も `git add` してください。既存・未ステージ・削除済みのSOTだけでは通りません。
 検査対象はベースとのmerge-baseからコミット予定のindexまでなので、先行コミットの変更も含みます。作業ファイルを変更する処理はありません。
 
 ```bash
 # 通常はorigin/main。develop向けならベースを明示する
 # git config sot.baseRef origin/develop
-python3 scripts/check_pr_sot.py --staged
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-pr-sot --staged
 # CIと同じ、コミット済みのPR差分を確認する
-python3 scripts/check_pr_sot.py --base origin/main --head HEAD
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-pr-sot --base origin/main --head HEAD
 ```
 
 ベース参照がない場合は失敗します。必要なベースをfetchして再実行してください。
-インストールはリポジトリローカルの `core.hooksPath` に絶対パスを設定し、このリポジトリの既存worktreeにも適用します。同じ導入先への再実行は可能です。独自のglobal/local/worktree `core.hooksPath` や、既定 `.git/hooks` の実行可能フックがある場合は、既存検査を止めないよう設定を変更せず拒否します。既存のフック管理に `python3 <このチェックアウトの絶対パス>/scripts/check_pr_sot.py --staged` を組み込んでください。元のフックファイルは削除・上書きしません。インストール元worktreeはフックの参照先になるため、移動・整理の前に保持するチェックアウトから再インストールしてください。
+インストールはリポジトリローカルの `core.hooksPath` に絶対パスを設定し、このリポジトリの既存worktreeにも適用します。同じ導入先への再実行は可能です。独自のglobal/local/worktree `core.hooksPath` や、既定 `.git/hooks` の実行可能フックがある場合は、既存検査を止めないよう設定を変更せず拒否します。既存のフック管理に `cargo run --quiet --locked --manifest-path <このチェックアウトの絶対パス>/tools/veil-xtask/Cargo.toml -- check-pr-sot --staged` を組み込んでください。元のフックファイルは削除・上書きしません。インストール元worktreeはフックの参照先になるため、移動・整理の前に保持するチェックアウトから再インストールしてください。
 新規クローンでは再度有効化が必要です。Gitのローカルフックは迂回可能なので、CIのSOT Guardも維持します。Rustテスト等の全CI成功をこのフックだけで保証するものではありません。
 
 ## Minimum Supported Rust Version (MSRV)
@@ -87,9 +87,9 @@ and guidelines on adding new secret tests.
 Default `cargo build` / `cargo test` targets config, core, and CLI.
 The existing Evidence Pack v1 verifier is part of default and minimal CLI checks; no governance feature is required.
 Legacy service/UI/Guardian members require explicit package selection or `--workspace`.
-Run `python3 scripts/check_architecture.py` before changing crate dependencies.
+Run `cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-architecture` before changing crate dependencies.
 
-Release candidates are checked with `python3 scripts/check_cli_release.py --binary <binary>`.
+Release candidates are checked with `cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-cli-release --binary <binary>`.
 
 ## OSS CLIへの貢献
 
@@ -101,15 +101,15 @@ Release candidates are checked with `python3 scripts/check_cli_release.py --bina
 検知・マスキング・baseline・終了コードを変える場合は、異常系や境界を含む回帰確認を追加します。
 依存追加は必要性・ライセンス・セキュリティへの影響を確認します。生成したレポートとbaselineのメタデータも公開前に確認してください。
 
-リポジトリのリリース検証にはPython 3.11以上が必要です。ソースのルートで実行します。
+リポジトリのリリース検証は Pure Rust (`tools/veil-xtask`) で実行します（Python不要）。ソースのルートで実行します。
 
 ```bash
 cargo fmt --all -- --check
 cargo clippy --locked -p veil-cli -p veil-core -p veil-config --all-targets -- -D warnings
 cargo test --locked
-python3 scripts/check_docs_taxonomy.py
-python3 scripts/check_architecture.py
-python3 -B -m unittest discover -s scripts -p 'test_check_*.py'
+cargo test --locked --manifest-path tools/veil-xtask/Cargo.toml
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-docs-taxonomy
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-architecture
 ```
 
 feature境界に関係する変更では最小構成とJP機能・独立LSPも確認します。手順と対象OSは [リリース条件](ci/oss-cli-release.md)にまとめています。

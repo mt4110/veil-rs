@@ -55,12 +55,12 @@ cargo +1.92.0 rustc --locked --release -p veil-cli --bin veil --target aarch64-u
 ```
 
 この設定はglibc用のCコンパイラによる混入や、環境のzlib/libgit2への動的参照を避ける。結果のELFで確認するまでは静的配布を成立した扱いにしない。
-Rustup環境では、以下のPython検査も同じコンパイラを参照するよう `RUSTUP_TOOLCHAIN=1.92.0` を設定する。
+Rustup環境では、以下のPure Rust検査も同じコンパイラを参照するよう `RUSTUP_TOOLCHAIN=1.92.0` を設定する。
 
 ```bash
 export RUSTUP_TOOLCHAIN=1.92.0
-python3 scripts/check_cli_release.py --binary target/aarch64-unknown-linux-musl/release/veil --bundle <新しい候補ディレクトリ> --archive <新しいZIP>
-python3 scripts/verify_cli_archive.py --archive <新しいZIP> --require-static --link-map veil-musl-link.map --execution-mode native --execution-host-architecture aarch64 --report <新しいJSON記録>
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-cli-release --binary target/aarch64-unknown-linux-musl/release/veil --bundle <新しい候補ディレクトリ> --archive <新しいZIP>
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- verify-cli-archive --archive <新しいZIP> --require-static --link-map veil-musl-link.map --execution-mode native --execution-host-architecture aarch64 --report <新しいJSON記録>
 ```
 
 `--require-static` はLinux上で、ELFのPT_INTERP、DT_NEEDED、GLIBC参照が残る候補を拒否する。静的ELFであることだけではCPU・カーネル・全機能の互換性まで証明できない。
@@ -95,7 +95,7 @@ UbuntuとAlpineの試験は同じ6.8.0-90-genericホストカーネルを共有�
 実行方式は呼び出し元の申告で、あらゆる仮想化を自動検出する機能ではない。ホスト/登録情報の証拠と一緒に読む。
 
 ```bash
-python3 scripts/verify_cli_archive.py --archive <x86_64候補ZIP> --require-static --link-map <同じビルドのリンクマップ> --execution-mode emulated --execution-host-architecture aarch64 --emulator 'QEMU user-mode via binfmt_misc; version unknown' --report <新しいJSON記録>
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- verify-cli-archive --archive <x86_64候補ZIP> --require-static --link-map <同じビルドのリンクマップ> --execution-mode emulated --execution-host-architecture aarch64 --emulator 'QEMU user-mode via binfmt_misc; version unknown' --report <新しいJSON記録>
 ```
 
 ネイティブx86_64ホストで受け入れる際は実ホストを外側から確認し、native / x86_64を申告して同じ検査を行う。エミュレーションの成功記録をその代わりにしない。
@@ -122,8 +122,8 @@ export CC_x86_64_unknown_linux_musl=musl-gcc
 export RUSTFLAGS='-C target-feature=+crt-static'
 export ZLIB_STATIC=1 LIBGIT2_NO_VENDOR=0 RUSTUP_TOOLCHAIN=1.92.0
 cargo +1.92.0 rustc --locked --release -p veil-cli --bin veil --target x86_64-unknown-linux-musl -- -C "link-arg=-Wl,-Map,$PWD/veil-musl-link.map"
-python3 scripts/check_cli_release.py --binary target/x86_64-unknown-linux-musl/release/veil --bundle <新しい候補ディレクトリ> --archive <新しいZIP>
-python3 scripts/verify_cli_archive.py --archive <同じZIP> --require-static --link-map veil-musl-link.map --execution-mode native --execution-host-architecture x86_64 --report <新しいJSON記録>
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-cli-release --binary target/x86_64-unknown-linux-musl/release/veil --bundle <新しい候補ディレクトリ> --archive <新しいZIP>
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- verify-cli-archive --archive <同じZIP> --require-static --link-map veil-musl-link.map --execution-mode native --execution-host-architecture x86_64 --report <新しいJSON記録>
 ```
 
 通常scan/verifyの終了コード0/1/2・マスキング、baseline上限・CI取得元・既存v1 verify・安全境界・libgit2版の回帰をネイティブで確認した。

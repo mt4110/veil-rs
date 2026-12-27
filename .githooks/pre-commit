@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 hook_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-python3 "$hook_dir/../scripts/check_pr_sot.py" --staged
+cargo run --quiet --locked --manifest-path "$hook_dir/../tools/veil-xtask/Cargo.toml" -- check-pr-sot --staged
 repo_root="$(git rev-parse --show-toplevel)"
 "$repo_root/ops/cleanFormatter"
