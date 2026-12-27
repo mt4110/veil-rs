@@ -28,7 +28,6 @@ jobs:
         shell: bash
     env:
       CARGO_TERM_COLOR: always
-      PYTHONDONTWRITEBYTECODE: "1"
       LIBGIT2_NO_VENDOR: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,20 +43,23 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes musl-tools
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Fetch locked dependencies
-        run: cargo fetch --locked
+        run: |
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path tools/veil-xtask/Cargo.toml
       - name: Formatting
-        run: cargo fmt --all -- --check
+        run: |
+          cargo fmt --all -- --check
+          cargo fmt --manifest-path tools/veil-xtask/Cargo.toml --all -- --check
       - name: Architecture and release guard tests
         run: |
-          python scripts/check_architecture.py
-          python scripts/check_cli_release.py
-          python -m unittest discover -s scripts -p 'test_*.py'
-          python scripts/check_docs_taxonomy.py
+          cargo clippy --locked --offline --manifest-path tools/veil-xtask/Cargo.toml --all-targets -- -D warnings
+          cargo test --locked --offline --manifest-path tools/veil-xtask/Cargo.toml
+          cargo build --locked --offline --manifest-path tools/veil-xtask/Cargo.toml
+          ./tools/veil-xtask/target/debug/veil-xtask check-architecture
+          ./tools/veil-xtask/target/debug/veil-xtask check-cli-release
+          ./tools/veil-xtask/target/debug/veil-xtask check-docs-taxonomy
       - name: Default profile lint and tests
         run: |
           cargo clippy --locked --offline -p veil-cli -p veil-core -p veil-config --all-targets -- -D warnings
@@ -97,7 +99,7 @@ jobs:
             binary=target/release/veil.exe
           fi
           mkdir -p .local/ci
-          python scripts/check_cli_release.py --binary "$binary" --bundle .local/ci/oss-release --archive .local/ci/oss-release.zip | tee .local/ci/oss-release-check.txt
+          ./tools/veil-xtask/target/debug/veil-xtask check-cli-release --binary "$binary" --bundle .local/ci/oss-release --archive .local/ci/oss-release.zip | tee .local/ci/oss-release-check.txt
       - name: Verify extracted native CLI archive and third-party notices
         env:
           MUSL_BUILD: ${{ inputs.musl }}
@@ -107,16 +109,16 @@ jobs:
           if [ "$MUSL_BUILD" = "true" ]; then
             options+=(--require-static --link-map .local/ci/musl-link.map)
           fi
-          python scripts/verify_cli_archive.py --archive .local/ci/oss-release.zip --report .local/ci/oss-archive-check.json --execution-mode native --execution-host-architecture "$RUNNER_CPU_ARCH" "${options[@]}"
+          ./tools/veil-xtask/target/debug/veil-xtask verify-cli-archive --archive .local/ci/oss-release.zip --report .local/ci/oss-archive-check.json --execution-mode native --execution-host-architecture "$RUNNER_CPU_ARCH" "${options[@]}"
       - name: First scan and staged workflow on release CLI
         run: |
-          python scripts/check_staged_workflow.py --binary .local/ci/oss-release/veil | tee .local/ci/staged-workflow.json
+          ./tools/veil-xtask/target/debug/veil-xtask check-staged-workflow --binary .local/ci/oss-release/veil | tee .local/ci/staged-workflow.json
       - name: Local installer acceptance on extracted CLI ZIP
         run: |
-          python scripts/check_cli_install.py --archive .local/ci/oss-release.zip | tee .local/ci/installer-check.json
+          ./tools/veil-xtask/target/debug/veil-xtask check-cli-install --archive .local/ci/oss-release.zip | tee .local/ci/installer-check.json
       - name: JA/EN installation to repeat-use acceptance
         run: |
-          python scripts/check_cli_onboarding.py --archive .local/ci/oss-release.zip | tee .local/ci/onboarding-check.json
+          ./tools/veil-xtask/target/debug/veil-xtask check-cli-onboarding --archive .local/ci/oss-release.zip | tee .local/ci/onboarding-check.json
       - name: Upload CLI verification record
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
