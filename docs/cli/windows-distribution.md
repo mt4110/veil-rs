@@ -61,10 +61,10 @@ Windows PowerShellでは、ZIPを新規ディレクトリへ展開して起動�
 .\veil.exe scan . --format json --mask-mode redact
 ```
 
-検証用ソースでは `scripts/check_cli_release.py` と `scripts/verify_cli_archive.py` がPEを直接読み、非標準DLL・遅延DLL・壊れたPEを拒否します。OS DLLの新しい依存が現れた場合は、その由来を確認してから一覧を更新します。
+検証用ソースでは `tools/veil-xtask` (`check-cli-release` / `verify-cli-archive`) がPEを直接読み、非標準DLL・遅延DLL・壊れたPEを拒否します。OS DLLの新しい依存が現れた場合は、その由来を確認してから一覧を更新します。
 既存Windows CIもこの検査を使い、PEのCPU、DLL名、実行方式をJSONへ残します。現行候補をリモートへ送っていないため、CIの成功は未取得です。MSVCで追加ランタイムが必要になった場合はCIを失敗させ、配布方式・前提とライセンスを別途確認します。
 
-Linux上でWineを使う場合は、`verify_cli_archive.py` に `--binary-name veil.exe --wine-runner <Wine実行ファイル> --execution-mode emulated --execution-host-architecture <実CPU> --emulator <CPUエミュレータ>` を明示します。今回のGNU候補では `--windows-gnu-link-map <同じ候補のリンクマップ>` も確認します。native指定でWineを成功記録にすることは拒否します。
+Linux上でWineを使う場合は、`veil-xtask verify-cli-archive` に `--binary-name veil.exe --wine-runner <Wine実行ファイル> --execution-mode emulated --execution-host-architecture <実CPU> --emulator <CPUエミュレータ>` を明示します。今回のGNU候補では `--windows-gnu-link-map <同じ候補のリンクマップ>` も確認します。native指定でWineを成功記録にすることは拒否します。
 この経路はWine＋CPUエミュレーション用です。CPUをエミュレーションしないWineのみの証拠は未検証で、今回の方式として分類しません。
 
 未検証: Windows 10/11/Serverでの実起動、MSVC、Windows ARM64/32bit、クリーン環境、長いパス・Windows固有ACL/端末表示・署名/SmartScreen、旧Windows、性能、現行GitHub-hosted CI。公開は行っていません。
@@ -82,7 +82,7 @@ Linux上でWineを使う場合は、`verify_cli_archive.py` に `--binary-name v
 
 ## Windows環境を用意した後の検証手順（未実行）
 
-以下は64bit x86 Windows 10以降 / Server 2016以降で、現在の候補ソースを検証するための手順です。MSVCとWindows SDKを含むC++ Build Tools、Rust 1.92.0のMSVCツールチェーン、Python 3.12以上が必要です。[Microsoftの案内](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170)に従い、x64用Developer PowerShellを使用してください。管理者権限を前提にしません。
+以下は64bit x86 Windows 10以降 / Server 2016以降で、現在の候補ソースを検証するための手順です。MSVCとWindows SDKを含むC++ Build Tools、Rust 1.92.0のMSVCツールチェーンが必要です（Python不要）。[Microsoftの案内](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170)に従い、x64用Developer PowerShellを使用してください。管理者権限を前提にしません。
 現在の公開タグを取得するだけでは未コミット候補の検証になりません。レビュー対象の現在のソースを用い、ライセンス原文の改行は `.gitattributes` に従って保全します。
 
 PowerShellでは外部コマンドの非ゼロ終了を明示的に止めます。下記はソースrootで実行し、出力は新規の一時ディレクトリへ作ります。ビルド後は同じコンパイラを検査スクリプトが参照します。
@@ -105,8 +105,7 @@ if (-not (Test-Path (Join-Path $rustupBin 'rustc.exe'))) {
 $env:PATH = "$rustupBin;$env:PATH"
 $env:RUSTUP_TOOLCHAIN = '1.92.0-x86_64-pc-windows-msvc'
 $env:LIBGIT2_NO_VENDOR = '0'
-$env:PYTHONDONTWRITEBYTECODE = '1'
-Get-Command cl.exe, link.exe, cargo.exe, rustc.exe, python.exe -ErrorAction Stop
+Get-Command cl.exe, link.exe, cargo.exe, rustc.exe -ErrorAction Stop
 $checkRoot = Join-Path ([IO.Path]::GetTempPath()) ('veil-msvc-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $checkRoot -ErrorAction Stop | Out-Null
 $env:CARGO_TARGET_DIR = Join-Path $checkRoot 'target'
@@ -117,8 +116,8 @@ $binary = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc\release\veil.e
 $bundle = Join-Path $checkRoot 'bundle'
 $archive = Join-Path $checkRoot 'candidate.zip'
 $record = Join-Path $checkRoot 'archive-check.json'
-Invoke-Checked 'python' @('scripts/check_cli_release.py', '--binary', $binary, '--bundle', $bundle, '--archive', $archive)
-Invoke-Checked 'python' @('scripts/verify_cli_archive.py', '--archive', $archive, '--binary-name', 'veil.exe', '--report', $record, '--execution-mode', 'native', '--execution-host-architecture', 'x86_64')
+Invoke-Checked 'cargo' @('run', '--locked', '--manifest-path', 'tools/veil-xtask/Cargo.toml', '--', 'check-cli-release', '--binary', $binary, '--bundle', $bundle, '--archive', $archive)
+Invoke-Checked 'cargo' @('run', '--locked', '--manifest-path', 'tools/veil-xtask/Cargo.toml', '--', 'verify-cli-archive', '--archive', $archive, '--binary-name', 'veil.exe', '--report', $record, '--execution-mode', 'native', '--execution-host-architecture', 'x86_64')
 Write-Output $checkRoot
 ```
 

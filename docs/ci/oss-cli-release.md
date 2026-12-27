@@ -85,10 +85,10 @@ cargo test --locked --offline -p veil-cli -p veil-core -p veil-config --no-defau
 cargo test --locked --offline -p veil-cli -p veil-core -p veil-config --features jp_mynumber_checksum -- --include-ignored
 cargo clippy --locked --offline -p veil-lsp --all-targets -- -D warnings
 cargo test --locked --offline -p veil-lsp -- --include-ignored
-python3 scripts/check_architecture.py
-python3 scripts/check_cli_release.py
-python3 -B -m unittest discover -s scripts -p 'test_*.py'
-python3 scripts/check_docs_taxonomy.py
+cargo test --locked --offline --manifest-path tools/veil-xtask/Cargo.toml
+cargo run --locked --offline --manifest-path tools/veil-xtask/Cargo.toml -- check-architecture
+cargo run --locked --offline --manifest-path tools/veil-xtask/Cargo.toml -- check-cli-release
+cargo run --locked --offline --manifest-path tools/veil-xtask/Cargo.toml -- check-docs-taxonomy
 ```
 
 通常CLIはvendored libgit2修正版を使う。CIの `LIBGIT2_NO_VENDOR=0` と依存/実リンク検査を維持する。
@@ -96,14 +96,14 @@ python3 scripts/check_docs_taxonomy.py
 
 ## 配布候補
 
-固定文書一覧は `scripts/check_cli_release.py` のDOCUMENTS。第三者ファイル一覧は [manifest](../../third_party/manifest.json)。
+固定文書一覧は `tools/veil-xtask/src/release.rs` のDOCUMENTS。第三者ファイル一覧は [manifest](../../third_party/manifest.json)。
 同梱範囲をディレクトリglobやリンク先の自動追加で広げない。private・余分なファイル・symlink・欠損リンク/anchor・checksum変更を拒否する。
 既存候補ディレクトリ・ZIP・検証記録を上書きしない。
 
 ```bash
 LIBGIT2_NO_VENDOR=0 cargo build --locked --offline --release -p veil-cli --bin veil
-python3 scripts/check_cli_release.py --binary target/release/veil --bundle <新規候補dir> --archive <新規ZIP>
-python3 scripts/verify_cli_archive.py --archive <新規ZIP> --execution-mode native --execution-host-architecture <実hostCPU> --report <新規JSON>
+cargo run --locked --offline --manifest-path tools/veil-xtask/Cargo.toml -- check-cli-release --binary target/release/veil --bundle <新規候補dir> --archive <新規ZIP>
+cargo run --locked --offline --manifest-path tools/veil-xtask/Cargo.toml -- verify-cli-archive --archive <新規ZIP> --execution-mode native --execution-host-architecture <実hostCPU> --report <新規JSON>
 ```
 
 実行方式はnative/emulated/unknownを区別する。エミュレーション結果を実機互換性・性能の根拠にしない。HTTP/HTTPSリンクの到達性はofflineリンク検査の対象外。

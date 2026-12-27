@@ -89,7 +89,10 @@ fn main() -> ExitCode {
                     }
                 }
             }
-            Ok(sot::run(&root, base.as_deref(), head.as_deref(), staged))
+            // Preserve the caller's committing worktree so linked-worktree hooks
+            // resolve relative GIT_INDEX_FILE paths in the active checkout.
+            let sot_cwd = std::env::current_dir().unwrap_or_else(|_| root.clone());
+            Ok(sot::run(&sot_cwd, base.as_deref(), head.as_deref(), staged))
         }
         Some("check-cli-release") => {
             let mut binary: Option<PathBuf> = None;

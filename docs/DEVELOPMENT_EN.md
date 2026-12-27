@@ -63,9 +63,9 @@ and guidelines on adding new secret tests.
 Default `cargo build` / `cargo test` targets config, core, and CLI.
 The existing Evidence Pack v1 verifier is part of default and minimal CLI checks; no governance feature is required.
 Legacy service/UI/Guardian members require explicit package selection or `--workspace`.
-Run `python3 scripts/check_architecture.py` before changing crate dependencies.
+Run `cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-architecture` before changing crate dependencies.
 
-Release candidates are checked with `python3 scripts/check_cli_release.py --binary <binary>`.
+Release candidates are checked with `cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-cli-release --binary <binary>`.
 
 ## Contributing to the OSS CLI
 
@@ -77,15 +77,15 @@ When adding major new functionality, add tests for its behavior to the existing 
 Add regression coverage for changed detection, masking, baseline, or exit-code behavior.
 Review dependencies for necessity, license, and security implications before adding them. Review generated reports and baseline metadata before publishing them.
 
-Python 3.11+ is required for the repository's release checks. From the source root:
+Repository release checks run in Pure Rust via `tools/veil-xtask` (no Python required). From the source root:
 
 ```bash
 cargo fmt --all -- --check
 cargo clippy --locked -p veil-cli -p veil-core -p veil-config --all-targets -- -D warnings
 cargo test --locked
-python3 scripts/check_docs_taxonomy.py
-python3 scripts/check_architecture.py
-python3 -B -m unittest discover -s scripts -p 'test_check_*.py'
+cargo test --locked --manifest-path tools/veil-xtask/Cargo.toml
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-docs-taxonomy
+cargo run --locked --manifest-path tools/veil-xtask/Cargo.toml -- check-architecture
 ```
 
 Run minimal, JP feature and standalone LSP checks when the change affects feature boundaries; commands and platform requirements are in [release checks](ci/oss-cli-release.md).
