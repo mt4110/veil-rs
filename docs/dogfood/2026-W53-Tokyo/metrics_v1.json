@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "metrics": {
+    "counts_by_reason": {},
+    "counts_by_hint": {}
+  },
+  "meta": {
+    "period": "2026-W53",
+    "repo": "github.com/mt4110/veil-rs",
+    "git_commit": "cbb4400778114109234f609818c1ff6df8d7cd8e",
+    "toolchain": "nix"
+  }
+}
