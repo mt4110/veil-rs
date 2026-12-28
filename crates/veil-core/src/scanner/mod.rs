@@ -406,6 +406,10 @@ fn scan_line(
     // 1. Collect all matches
     let mut all_matches = Vec::new();
     let mut seen_matches = HashSet::new();
+    let stripped = content
+        .chars()
+        .any(is_invisible_or_bidi)
+        .then(|| StrippedText::new(content));
     let normalization_policy = NormalizationPolicy::default();
     let normalized = contains_jp_normalizable_char(content, normalization_policy)
         .then(|| normalize_jp_text(content, normalization_policy));
@@ -442,6 +446,29 @@ fn scan_line(
 
             if seen_matches.insert((rule.id.clone(), span.byte_start, span.byte_end)) {
                 all_matches.push(LineMatch { rule, span });
+            }
+        }
+
+        // Stripped matching catches secrets obfuscated with zero-width or BiDi
+        // control characters while mapping spans back to exact original offsets.
+        if let Some(stripped) = &stripped {
+            for mat in rule.pattern.find_iter(&stripped.stripped) {
+                let matched_str = mat.as_str();
+                let Some(span) = stripped.original_span(mat.start(), mat.end()) else {
+                    continue;
+                };
+                if should_suppress_match(rule, content, span) {
+                    continue;
+                }
+                if let Some(validator) = rule.validator {
+                    if !validator(matched_str) {
+                        continue;
+                    }
+                }
+
+                if seen_matches.insert((rule.id.clone(), span.byte_start, span.byte_end)) {
+                    all_matches.push(LineMatch { rule, span });
+                }
             }
         }
 
@@ -540,6 +567,61 @@ fn scan_line(
 struct LineMatch<'a> {
     rule: &'a Rule,
     span: FindingSpan,
+}
+
+fn is_invisible_or_bidi(c: char) -> bool {
+    matches!(
+        c as u32,
+        0x200B..=0x200F | 0x202A..=0x202E | 0x2060 | 0x2066..=0x2069 | 0xFEFF
+    )
+}
+
+struct StrippedText {
+    stripped: String,
+    /// `(stripped_byte_start, orig_byte_start, orig_byte_end)` per kept char.
+    orig_char_spans: Vec<(usize, usize, usize)>,
+}
+
+impl StrippedText {
+    fn new(content: &str) -> Self {
+        let mut stripped = String::with_capacity(content.len());
+        let mut orig_char_spans = Vec::with_capacity(content.len());
+        for (orig_start, ch) in content.char_indices() {
+            if is_invisible_or_bidi(ch) {
+                continue;
+            }
+            let stripped_start = stripped.len();
+            let orig_end = orig_start + ch.len_utf8();
+            stripped.push(ch);
+            orig_char_spans.push((stripped_start, orig_start, orig_end));
+        }
+        Self {
+            stripped,
+            orig_char_spans,
+        }
+    }
+
+    fn original_span(&self, stripped_start: usize, stripped_end: usize) -> Option<FindingSpan> {
+        if stripped_start >= stripped_end || stripped_end > self.stripped.len() {
+            return None;
+        }
+        let first_idx = self
+            .orig_char_spans
+            .binary_search_by_key(&stripped_start, |&(s_start, _, _)| s_start)
+            .ok()?;
+        let end_idx = self
+            .orig_char_spans
+            .partition_point(|&(s_start, _, _)| s_start < stripped_end);
+        if end_idx <= first_idx {
+            return None;
+        }
+        let (_, byte_start, _) = self.orig_char_spans[first_idx];
+        let (_, _, byte_end) = self.orig_char_spans[end_idx - 1];
+        Some(FindingSpan {
+            byte_start,
+            byte_end,
+        })
+    }
 }
 
 fn utf16_range_for_span(line_number: usize, content: &str, span: FindingSpan) -> Range {
@@ -1246,5 +1328,48 @@ mod tests {
         assert!(result.read_error_reached);
         assert!(!result.max_file_size_reached);
         assert!(!result.file_limit_reached);
+    }
+
+    #[test]
+    fn scan_content_detects_bidi_and_zero_width_obfuscated_secrets() {
+        let rules = crate::get_default_rules();
+        let config = Config::default();
+
+        let aws_line = "AWS_ACCESS_KEY_ID=AK\u{200B}IA\u{202E}IOSF\u{200B}ODNN7EXAMPLE\n";
+        let aws_findings = scan_content(aws_line, Path::new("bidi_aws.env"), &rules, &config);
+        assert!(
+            aws_findings
+                .iter()
+                .any(|f| f.rule_id == "creds.aws.access_key_id"),
+            "expected creds.aws.access_key_id finding, got: {aws_findings:?}"
+        );
+        for f in &aws_findings {
+            assert!(f.span.byte_start < f.span.byte_end);
+            assert!(aws_line.is_char_boundary(f.span.byte_start));
+            assert!(aws_line.is_char_boundary(f.span.byte_end));
+            assert!(!f.masked_snippet.contains("ODNN7EXAMPLE"));
+        }
+
+        let gh_line = "GITHUB_TOKEN=ghp_\u{200B}1234567890abcdef\u{202E}1234567890abcdef1234\n";
+        let gh_findings = scan_content(gh_line, Path::new("bidi_gh.env"), &rules, &config);
+        assert!(
+            !gh_findings.is_empty(),
+            "expected GitHub PAT finding for BiDi-obfuscated token"
+        );
+        for f in &gh_findings {
+            assert!(f.span.byte_start < f.span.byte_end);
+            assert!(gh_line.is_char_boundary(f.span.byte_start));
+            assert!(gh_line.is_char_boundary(f.span.byte_end));
+            assert!(!f.masked_snippet.contains("1234567890abcdef"));
+        }
+
+        // Benign Rust code and benign Japanese text must remain FP=0.
+        let benign =
+            "fn main() {\n    let msg = \"こんにちは世界\";\n    println!(\"{msg}\");\n}\n";
+        let benign_findings = scan_content(benign, Path::new("main.rs"), &rules, &config);
+        assert!(
+            benign_findings.is_empty(),
+            "benign code triggered false positives: {benign_findings:?}"
+        );
     }
 }

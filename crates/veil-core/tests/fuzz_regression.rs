@@ -175,6 +175,23 @@ fn curated_synthetic_secrets_detected_and_benign_clean() {
         "synthetic GitHub token must be detected"
     );
 
+    // BiDi / zero-width obfuscated secrets must also be detected and masked safely
+    let bidi_aws = "AWS_ACCESS_KEY_ID=AK\u{200B}IA\u{202E}IOSF\u{200B}ODNN7EXAMPLE\n";
+    let bidi_aws_findings = scan_content(bidi_aws, path, &rules, &config);
+    assert!(
+        bidi_aws_findings
+            .iter()
+            .any(|f| f.rule_id == "creds.aws.access_key_id"),
+        "BiDi/zero-width obfuscated AWS key must be detected"
+    );
+
+    let bidi_gh = "GITHUB_TOKEN=ghp_\u{200B}1234567890abcdef\u{202E}1234567890abcdef1234\n";
+    let bidi_gh_findings = scan_content(bidi_gh, path, &rules, &config);
+    assert!(
+        !bidi_gh_findings.is_empty(),
+        "BiDi/zero-width obfuscated GitHub token must be detected"
+    );
+
     // Benign strings must produce 0 findings
     let benign_samples = [
         "hello world\n",
